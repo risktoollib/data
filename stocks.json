@@ -27536,6 +27536,26 @@
       "value": 60.51
     },
     {
+      "date": "2026-11-23",
+      "series": "XLE",
+      "value": 59.87
+    },
+    {
+      "date": "2026-11-24",
+      "series": "XLE",
+      "value": 60.45
+    },
+    {
+      "date": "2026-11-25",
+      "series": "XLE",
+      "value": 60.9
+    },
+    {
+      "date": "2026-11-27",
+      "series": "XLE",
+      "value": 61.67
+    },
+    {
       "date": "2005-01-03",
       "series": "XOM",
       "value": 50.09
@@ -55069,6 +55089,26 @@
       "date": "2026-11-20",
       "series": "XOM",
       "value": 159.99
+    },
+    {
+      "date": "2026-11-23",
+      "series": "XOM",
+      "value": 156.9
+    },
+    {
+      "date": "2026-11-24",
+      "series": "XOM",
+      "value": 158.23
+    },
+    {
+      "date": "2026-11-25",
+      "series": "XOM",
+      "value": 158.08
+    },
+    {
+      "date": "2026-11-27",
+      "series": "XOM",
+      "value": 160.18
     },
     {
       "date": "2005-01-03",
@@ -82606,6 +82646,26 @@
       "value": 608.45
     },
     {
+      "date": "2026-11-23",
+      "series": "QQQ",
+      "value": 651.03
+    },
+    {
+      "date": "2026-11-24",
+      "series": "QQQ",
+      "value": 638.1
+    },
+    {
+      "date": "2026-11-25",
+      "series": "QQQ",
+      "value": 633.93
+    },
+    {
+      "date": "2026-11-27",
+      "series": "QQQ",
+      "value": 650.99
+    },
+    {
       "date": "2005-01-03",
       "series": "SPY",
       "value": 120.3
@@ -110139,6 +110199,26 @@
       "date": "2026-11-20",
       "series": "SPY",
       "value": 689.81
+    },
+    {
+      "date": "2026-11-23",
+      "series": "SPY",
+      "value": 722.29
+    },
+    {
+      "date": "2026-11-24",
+      "series": "SPY",
+      "value": 718.78
+    },
+    {
+      "date": "2026-11-25",
+      "series": "SPY",
+      "value": 716.7
+    },
+    {
+      "date": "2026-11-27",
+      "series": "SPY",
+      "value": 728.32
     },
     {
       "date": "2005-01-03",
@@ -137676,6 +137756,26 @@
       "value": 322.87
     },
     {
+      "date": "2026-11-23",
+      "series": "GLD",
+      "value": 333.02
+    },
+    {
+      "date": "2026-11-24",
+      "series": "GLD",
+      "value": 325.45
+    },
+    {
+      "date": "2026-11-25",
+      "series": "GLD",
+      "value": 327.45
+    },
+    {
+      "date": "2026-11-27",
+      "series": "GLD",
+      "value": 334.4
+    },
+    {
       "date": "2005-01-03",
       "series": "TLT",
       "value": 88.74
@@ -165211,6 +165311,26 @@
       "value": 81.45
     },
     {
+      "date": "2026-11-23",
+      "series": "TLT",
+      "value": 81.69
+    },
+    {
+      "date": "2026-11-24",
+      "series": "TLT",
+      "value": 81.49
+    },
+    {
+      "date": "2026-11-25",
+      "series": "TLT",
+      "value": 82.24
+    },
+    {
+      "date": "2026-11-27",
+      "series": "TLT",
+      "value": 81.27
+    },
+    {
       "date": "2005-01-03",
       "series": "EEM",
       "value": 22.1944
@@ -192744,6 +192864,26 @@
       "date": "2026-11-20",
       "series": "EEM",
       "value": 53.84
+    },
+    {
+      "date": "2026-11-23",
+      "series": "EEM",
+      "value": 57.83
+    },
+    {
+      "date": "2026-11-24",
+      "series": "EEM",
+      "value": 56.69
+    },
+    {
+      "date": "2026-11-25",
+      "series": "EEM",
+      "value": 56.4
+    },
+    {
+      "date": "2026-11-27",
+      "series": "EEM",
+      "value": 58.1
     }
   ],
   "returns": [
@@ -194713,7 +194853,7 @@
       "symbol": "XLE",
       "date": "2006-04-24",
       "series": "XLE",
-      "value": -0.0153
+      "value": -0.0154
     },
     {
       "symbol": "XLE",
@@ -195067,7 +195207,7 @@
       "symbol": "XLE",
       "date": "2006-07-18",
       "series": "XLE",
-      "value": 0.0013
+      "value": 0.0012
     },
     {
       "symbol": "XLE",
@@ -195409,7 +195549,7 @@
       "symbol": "XLE",
       "date": "2006-10-06",
       "series": "XLE",
-      "value": 0.001
+      "value": 0.0009
     },
     {
       "symbol": "XLE",
@@ -196423,7 +196563,7 @@
       "symbol": "XLE",
       "date": "2007-06-12",
       "series": "XLE",
-      "value": -0.0124
+      "value": -0.0123
     },
     {
       "symbol": "XLE",
@@ -197329,7 +197469,7 @@
       "symbol": "XLE",
       "date": "2008-01-16",
       "series": "XLE",
-      "value": -0.0338
+      "value": -0.0339
     },
     {
       "symbol": "XLE",
@@ -197647,7 +197787,7 @@
       "symbol": "XLE",
       "date": "2008-04-03",
       "series": "XLE",
-      "value": 0.0024
+      "value": 0.0023
     },
     {
       "symbol": "XLE",
@@ -197707,7 +197847,7 @@
       "symbol": "XLE",
       "date": "2008-04-17",
       "series": "XLE",
-      "value": -0.0008
+      "value": -0.0009
     },
     {
       "symbol": "XLE",
@@ -200245,7 +200385,7 @@
       "symbol": "XLE",
       "date": "2009-12-18",
       "series": "XLE",
-      "value": 0.0053
+      "value": 0.0052
     },
     {
       "symbol": "XLE",
@@ -200827,7 +200967,7 @@
       "symbol": "XLE",
       "date": "2010-05-11",
       "series": "XLE",
-      "value": -0.0066
+      "value": -0.0067
     },
     {
       "symbol": "XLE",
@@ -201919,7 +202059,7 @@
       "symbol": "XLE",
       "date": "2011-01-28",
       "series": "XLE",
-      "value": -0.0044
+      "value": -0.0043
     },
     {
       "symbol": "XLE",
@@ -210511,7 +210651,7 @@
       "symbol": "XLE",
       "date": "2016-10-06",
       "series": "XLE",
-      "value": 0.0016
+      "value": 0.0015
     },
     {
       "symbol": "XLE",
@@ -213679,7 +213819,7 @@
       "symbol": "XLE",
       "date": "2018-11-09",
       "series": "XLE",
-      "value": -0.0018
+      "value": -0.0017
     },
     {
       "symbol": "XLE",
@@ -213937,7 +214077,7 @@
       "symbol": "XLE",
       "date": "2019-01-15",
       "series": "XLE",
-      "value": 0.0035
+      "value": 0.0036
     },
     {
       "symbol": "XLE",
@@ -215191,7 +215331,7 @@
       "symbol": "XLE",
       "date": "2019-11-12",
       "series": "XLE",
-      "value": -0.0051
+      "value": -0.0052
     },
     {
       "symbol": "XLE",
@@ -220171,7 +220311,7 @@
       "symbol": "XLE",
       "date": "2023-03-02",
       "series": "XLE",
-      "value": 0.0087
+      "value": 0.0088
     },
     {
       "symbol": "XLE",
@@ -225784,6 +225924,30 @@
       "value": -0.0063
     },
     {
+      "symbol": "XLE",
+      "date": "2026-11-23",
+      "series": "XLE",
+      "value": -0.0106
+    },
+    {
+      "symbol": "XLE",
+      "date": "2026-11-24",
+      "series": "XLE",
+      "value": 0.0096
+    },
+    {
+      "symbol": "XLE",
+      "date": "2026-11-25",
+      "series": "XLE",
+      "value": 0.0074
+    },
+    {
+      "symbol": "XLE",
+      "date": "2026-11-27",
+      "series": "XLE",
+      "value": 0.0126
+    },
+    {
       "symbol": "XOM",
       "date": "2005-01-04",
       "series": "XOM",
@@ -226153,7 +226317,7 @@
       "symbol": "XOM",
       "date": "2005-04-04",
       "series": "XOM",
-      "value": 0.0017
+      "value": 0.0016
     },
     {
       "symbol": "XOM",
@@ -226561,7 +226725,7 @@
       "symbol": "XOM",
       "date": "2005-07-11",
       "series": "XOM",
-      "value": 0.0095
+      "value": 0.0096
     },
     {
       "symbol": "XOM",
@@ -228595,7 +228759,7 @@
       "symbol": "XOM",
       "date": "2006-11-10",
       "series": "XOM",
-      "value": -0.0026
+      "value": -0.0025
     },
     {
       "symbol": "XOM",
@@ -231913,7 +232077,7 @@
       "symbol": "XOM",
       "date": "2009-01-26",
       "series": "XOM",
-      "value": 0.0072
+      "value": 0.0071
     },
     {
       "symbol": "XOM",
@@ -237055,7 +237219,7 @@
       "symbol": "XOM",
       "date": "2012-06-19",
       "series": "XOM",
-      "value": 0.0164
+      "value": 0.0163
     },
     {
       "symbol": "XOM",
@@ -237889,7 +238053,7 @@
       "symbol": "XOM",
       "date": "2013-01-09",
       "series": "XOM",
-      "value": -0.0039
+      "value": -0.0038
     },
     {
       "symbol": "XOM",
@@ -242191,7 +242355,7 @@
       "symbol": "XOM",
       "date": "2015-11-12",
       "series": "XOM",
-      "value": -0.0274
+      "value": -0.0275
     },
     {
       "symbol": "XOM",
@@ -246067,7 +246231,7 @@
       "symbol": "XOM",
       "date": "2018-06-08",
       "series": "XOM",
-      "value": 0.0087
+      "value": 0.0086
     },
     {
       "symbol": "XOM",
@@ -246649,7 +246813,7 @@
       "symbol": "XOM",
       "date": "2018-10-25",
       "series": "XOM",
-      "value": 0.0089
+      "value": 0.0088
     },
     {
       "symbol": "XOM",
@@ -246799,7 +246963,7 @@
       "symbol": "XOM",
       "date": "2018-11-30",
       "series": "XOM",
-      "value": 0.0056
+      "value": 0.0055
     },
     {
       "symbol": "XOM",
@@ -258820,6 +258984,30 @@
       "value": 0.0066
     },
     {
+      "symbol": "XOM",
+      "date": "2026-11-23",
+      "series": "XOM",
+      "value": -0.0195
+    },
+    {
+      "symbol": "XOM",
+      "date": "2026-11-24",
+      "series": "XOM",
+      "value": 0.0084
+    },
+    {
+      "symbol": "XOM",
+      "date": "2026-11-25",
+      "series": "XOM",
+      "value": -0.0009
+    },
+    {
+      "symbol": "XOM",
+      "date": "2026-11-27",
+      "series": "XOM",
+      "value": 0.0132
+    },
+    {
       "symbol": "QQQ",
       "date": "2005-01-04",
       "series": "QQQ",
@@ -259975,7 +260163,7 @@
       "symbol": "QQQ",
       "date": "2005-10-07",
       "series": "QQQ",
-      "value": 0.0024
+      "value": 0.0023
     },
     {
       "symbol": "QQQ",
@@ -261001,7 +261189,7 @@
       "symbol": "QQQ",
       "date": "2006-06-14",
       "series": "QQQ",
-      "value": 0.0101
+      "value": 0.0102
     },
     {
       "symbol": "QQQ",
@@ -261925,7 +262113,7 @@
       "symbol": "QQQ",
       "date": "2007-01-25",
       "series": "QQQ",
-      "value": -0.013
+      "value": -0.0129
     },
     {
       "symbol": "QQQ",
@@ -262555,7 +262743,7 @@
       "symbol": "QQQ",
       "date": "2007-06-26",
       "series": "QQQ",
-      "value": -0.0057
+      "value": -0.0058
     },
     {
       "symbol": "QQQ",
@@ -263857,7 +264045,7 @@
       "symbol": "QQQ",
       "date": "2008-05-06",
       "series": "QQQ",
-      "value": 0.0061
+      "value": 0.0062
     },
     {
       "symbol": "QQQ",
@@ -265603,7 +265791,7 @@
       "symbol": "QQQ",
       "date": "2009-07-01",
       "series": "QQQ",
-      "value": 0.0005
+      "value": 0.0006
     },
     {
       "symbol": "QQQ",
@@ -266383,13 +266571,13 @@
       "symbol": "QQQ",
       "date": "2010-01-06",
       "series": "QQQ",
-      "value": -0.0061
+      "value": -0.006
     },
     {
       "symbol": "QQQ",
       "date": "2010-01-07",
       "series": "QQQ",
-      "value": 0.0007
+      "value": 0.0006
     },
     {
       "symbol": "QQQ",
@@ -276247,7 +276435,7 @@
       "symbol": "QQQ",
       "date": "2016-07-19",
       "series": "QQQ",
-      "value": -0.0036
+      "value": -0.0037
     },
     {
       "symbol": "QQQ",
@@ -276445,7 +276633,7 @@
       "symbol": "QQQ",
       "date": "2016-09-02",
       "series": "QQQ",
-      "value": 0.0032
+      "value": 0.0033
     },
     {
       "symbol": "QQQ",
@@ -279631,7 +279819,7 @@
       "symbol": "QQQ",
       "date": "2018-10-12",
       "series": "QQQ",
-      "value": 0.0275
+      "value": 0.0274
     },
     {
       "symbol": "QQQ",
@@ -280453,7 +280641,7 @@
       "symbol": "QQQ",
       "date": "2019-05-02",
       "series": "QQQ",
-      "value": -0.0043
+      "value": -0.0044
     },
     {
       "symbol": "QQQ",
@@ -283561,7 +283749,7 @@
       "symbol": "QQQ",
       "date": "2021-05-21",
       "series": "QQQ",
-      "value": -0.0056
+      "value": -0.0055
     },
     {
       "symbol": "QQQ",
@@ -285151,7 +285339,7 @@
       "symbol": "QQQ",
       "date": "2022-06-09",
       "series": "QQQ",
-      "value": -0.0272
+      "value": -0.0271
     },
     {
       "symbol": "QQQ",
@@ -288217,7 +288405,7 @@
       "symbol": "QQQ",
       "date": "2024-06-24",
       "series": "QQQ",
-      "value": -0.0115
+      "value": -0.0114
     },
     {
       "symbol": "QQQ",
@@ -289057,7 +289245,7 @@
       "symbol": "QQQ",
       "date": "2025-01-14",
       "series": "QQQ",
-      "value": -0.001
+      "value": -0.0009
     },
     {
       "symbol": "QQQ",
@@ -291856,6 +292044,30 @@
       "value": -0.0584
     },
     {
+      "symbol": "QQQ",
+      "date": "2026-11-23",
+      "series": "QQQ",
+      "value": 0.0676
+    },
+    {
+      "symbol": "QQQ",
+      "date": "2026-11-24",
+      "series": "QQQ",
+      "value": -0.0201
+    },
+    {
+      "symbol": "QQQ",
+      "date": "2026-11-25",
+      "series": "QQQ",
+      "value": -0.0066
+    },
+    {
+      "symbol": "QQQ",
+      "date": "2026-11-27",
+      "series": "QQQ",
+      "value": 0.0266
+    },
+    {
       "symbol": "SPY",
       "date": "2005-01-04",
       "series": "SPY",
@@ -292195,7 +292407,7 @@
       "symbol": "SPY",
       "date": "2005-03-28",
       "series": "SPY",
-      "value": 0.0014
+      "value": 0.0015
     },
     {
       "symbol": "SPY",
@@ -292945,7 +293157,7 @@
       "symbol": "SPY",
       "date": "2005-09-22",
       "series": "SPY",
-      "value": 0.0035
+      "value": 0.0036
     },
     {
       "symbol": "SPY",
@@ -294493,7 +294705,7 @@
       "symbol": "SPY",
       "date": "2006-10-02",
       "series": "SPY",
-      "value": -0.0037
+      "value": -0.0038
     },
     {
       "symbol": "SPY",
@@ -296437,7 +296649,7 @@
       "symbol": "SPY",
       "date": "2008-01-16",
       "series": "SPY",
-      "value": -0.0086
+      "value": -0.0087
     },
     {
       "symbol": "SPY",
@@ -300331,7 +300543,7 @@
       "symbol": "SPY",
       "date": "2010-08-13",
       "series": "SPY",
-      "value": -0.0029
+      "value": -0.003
     },
     {
       "symbol": "SPY",
@@ -301303,7 +301515,7 @@
       "symbol": "SPY",
       "date": "2011-04-05",
       "series": "SPY",
-      "value": -0.0001
+      "value": -0.0002
     },
     {
       "symbol": "SPY",
@@ -301477,7 +301689,7 @@
       "symbol": "SPY",
       "date": "2011-05-17",
       "series": "SPY",
-      "value": -0.0002
+      "value": -0.0001
     },
     {
       "symbol": "SPY",
@@ -307945,7 +308157,7 @@
       "symbol": "SPY",
       "date": "2015-08-28",
       "series": "SPY",
-      "value": 0
+      "value": 0.0001
     },
     {
       "symbol": "SPY",
@@ -309931,7 +310143,7 @@
       "symbol": "SPY",
       "date": "2016-12-20",
       "series": "SPY",
-      "value": 0.0038
+      "value": 0.0039
     },
     {
       "symbol": "SPY",
@@ -314749,7 +314961,7 @@
       "symbol": "SPY",
       "date": "2020-03-03",
       "series": "SPY",
-      "value": -0.029
+      "value": -0.0291
     },
     {
       "symbol": "SPY",
@@ -321301,7 +321513,7 @@
       "symbol": "SPY",
       "date": "2024-07-05",
       "series": "SPY",
-      "value": 0.0057
+      "value": 0.0058
     },
     {
       "symbol": "SPY",
@@ -324890,6 +325102,30 @@
       "date": "2026-11-20",
       "series": "SPY",
       "value": -0.0371
+    },
+    {
+      "symbol": "SPY",
+      "date": "2026-11-23",
+      "series": "SPY",
+      "value": 0.046
+    },
+    {
+      "symbol": "SPY",
+      "date": "2026-11-24",
+      "series": "SPY",
+      "value": -0.0049
+    },
+    {
+      "symbol": "SPY",
+      "date": "2026-11-25",
+      "series": "SPY",
+      "value": -0.0029
+    },
+    {
+      "symbol": "SPY",
+      "date": "2026-11-27",
+      "series": "SPY",
+      "value": 0.0161
     },
     {
       "symbol": "GLD",
@@ -357928,6 +358164,30 @@
       "value": -0.0374
     },
     {
+      "symbol": "GLD",
+      "date": "2026-11-23",
+      "series": "GLD",
+      "value": 0.031
+    },
+    {
+      "symbol": "GLD",
+      "date": "2026-11-24",
+      "series": "GLD",
+      "value": -0.023
+    },
+    {
+      "symbol": "GLD",
+      "date": "2026-11-25",
+      "series": "GLD",
+      "value": 0.0061
+    },
+    {
+      "symbol": "GLD",
+      "date": "2026-11-27",
+      "series": "GLD",
+      "value": 0.021
+    },
+    {
       "symbol": "TLT",
       "date": "2005-01-04",
       "series": "TLT",
@@ -358351,7 +358611,7 @@
       "symbol": "TLT",
       "date": "2005-04-15",
       "series": "TLT",
-      "value": 0.0132
+      "value": 0.0131
     },
     {
       "symbol": "TLT",
@@ -358633,7 +358893,7 @@
       "symbol": "TLT",
       "date": "2005-06-22",
       "series": "TLT",
-      "value": 0.012
+      "value": 0.0121
     },
     {
       "symbol": "TLT",
@@ -359611,7 +359871,7 @@
       "symbol": "TLT",
       "date": "2006-02-14",
       "series": "TLT",
-      "value": -0.0035
+      "value": -0.0036
     },
     {
       "symbol": "TLT",
@@ -360637,7 +360897,7 @@
       "symbol": "TLT",
       "date": "2006-10-18",
       "series": "TLT",
-      "value": 0.0021
+      "value": 0.002
     },
     {
       "symbol": "TLT",
@@ -361555,7 +361815,7 @@
       "symbol": "TLT",
       "date": "2007-05-31",
       "series": "TLT",
-      "value": -0.0019
+      "value": -0.0018
     },
     {
       "symbol": "TLT",
@@ -363247,7 +363507,7 @@
       "symbol": "TLT",
       "date": "2008-07-14",
       "series": "TLT",
-      "value": 0.0087
+      "value": 0.0088
     },
     {
       "symbol": "TLT",
@@ -363433,7 +363693,7 @@
       "symbol": "TLT",
       "date": "2008-08-26",
       "series": "TLT",
-      "value": 0.0009
+      "value": 0.0008
     },
     {
       "symbol": "TLT",
@@ -367363,7 +367623,7 @@
       "symbol": "TLT",
       "date": "2011-04-01",
       "series": "TLT",
-      "value": 0.0048
+      "value": 0.0049
     },
     {
       "symbol": "TLT",
@@ -367495,7 +367755,7 @@
       "symbol": "TLT",
       "date": "2011-05-04",
       "series": "TLT",
-      "value": 0.0044
+      "value": 0.0045
     },
     {
       "symbol": "TLT",
@@ -370315,7 +370575,7 @@
       "symbol": "TLT",
       "date": "2013-03-19",
       "series": "TLT",
-      "value": 0.0068
+      "value": 0.0067
     },
     {
       "symbol": "TLT",
@@ -370375,7 +370635,7 @@
       "symbol": "TLT",
       "date": "2013-04-03",
       "series": "TLT",
-      "value": 0.0089
+      "value": 0.009
     },
     {
       "symbol": "TLT",
@@ -372985,7 +373245,7 @@
       "symbol": "TLT",
       "date": "2014-12-22",
       "series": "TLT",
-      "value": 0.0013
+      "value": 0.0014
     },
     {
       "symbol": "TLT",
@@ -373393,7 +373653,7 @@
       "symbol": "TLT",
       "date": "2015-04-01",
       "series": "TLT",
-      "value": 0.013
+      "value": 0.0131
     },
     {
       "symbol": "TLT",
@@ -373411,7 +373671,7 @@
       "symbol": "TLT",
       "date": "2015-04-07",
       "series": "TLT",
-      "value": 0.0084
+      "value": 0.0083
     },
     {
       "symbol": "TLT",
@@ -373645,7 +373905,7 @@
       "symbol": "TLT",
       "date": "2015-06-02",
       "series": "TLT",
-      "value": -0.0141
+      "value": -0.014
     },
     {
       "symbol": "TLT",
@@ -374497,13 +374757,13 @@
       "symbol": "TLT",
       "date": "2015-12-22",
       "series": "TLT",
-      "value": -0.0073
+      "value": -0.0072
     },
     {
       "symbol": "TLT",
       "date": "2015-12-23",
       "series": "TLT",
-      "value": -0.0075
+      "value": -0.0076
     },
     {
       "symbol": "TLT",
@@ -374515,7 +374775,7 @@
       "symbol": "TLT",
       "date": "2015-12-28",
       "series": "TLT",
-      "value": 0.0029
+      "value": 0.003
     },
     {
       "symbol": "TLT",
@@ -375235,7 +375495,7 @@
       "symbol": "TLT",
       "date": "2016-06-20",
       "series": "TLT",
-      "value": -0.0107
+      "value": -0.0108
     },
     {
       "symbol": "TLT",
@@ -375337,7 +375597,7 @@
       "symbol": "TLT",
       "date": "2016-07-14",
       "series": "TLT",
-      "value": -0.0146
+      "value": -0.0147
     },
     {
       "symbol": "TLT",
@@ -375637,7 +375897,7 @@
       "symbol": "TLT",
       "date": "2016-09-23",
       "series": "TLT",
-      "value": -0.0009
+      "value": -0.001
     },
     {
       "symbol": "TLT",
@@ -376507,7 +376767,7 @@
       "symbol": "TLT",
       "date": "2017-04-24",
       "series": "TLT",
-      "value": -0.0049
+      "value": -0.005
     },
     {
       "symbol": "TLT",
@@ -377839,7 +378099,7 @@
       "symbol": "TLT",
       "date": "2018-03-12",
       "series": "TLT",
-      "value": 0.0058
+      "value": 0.0057
     },
     {
       "symbol": "TLT",
@@ -380473,7 +380733,7 @@
       "symbol": "TLT",
       "date": "2019-12-06",
       "series": "TLT",
-      "value": -0.0056
+      "value": -0.0055
     },
     {
       "symbol": "TLT",
@@ -381691,7 +381951,7 @@
       "symbol": "TLT",
       "date": "2020-09-28",
       "series": "TLT",
-      "value": -0.0029
+      "value": -0.0028
     },
     {
       "symbol": "TLT",
@@ -383143,7 +383403,7 @@
       "symbol": "TLT",
       "date": "2021-09-14",
       "series": "TLT",
-      "value": 0.0121
+      "value": 0.012
     },
     {
       "symbol": "TLT",
@@ -383473,7 +383733,7 @@
       "symbol": "TLT",
       "date": "2021-12-01",
       "series": "TLT",
-      "value": 0.0062
+      "value": 0.0061
     },
     {
       "symbol": "TLT",
@@ -383713,7 +383973,7 @@
       "symbol": "TLT",
       "date": "2022-01-28",
       "series": "TLT",
-      "value": 0.0004
+      "value": 0.0003
     },
     {
       "symbol": "TLT",
@@ -390964,6 +391224,30 @@
       "value": 0.0136
     },
     {
+      "symbol": "TLT",
+      "date": "2026-11-23",
+      "series": "TLT",
+      "value": 0.0029
+    },
+    {
+      "symbol": "TLT",
+      "date": "2026-11-24",
+      "series": "TLT",
+      "value": -0.0025
+    },
+    {
+      "symbol": "TLT",
+      "date": "2026-11-25",
+      "series": "TLT",
+      "value": 0.0092
+    },
+    {
+      "symbol": "TLT",
+      "date": "2026-11-27",
+      "series": "TLT",
+      "value": -0.0119
+    },
+    {
       "symbol": "EEM",
       "date": "2005-01-04",
       "series": "EEM",
@@ -393793,7 +394077,7 @@
       "symbol": "EEM",
       "date": "2006-11-15",
       "series": "EEM",
-      "value": 0.0018
+      "value": 0.0019
     },
     {
       "symbol": "EEM",
@@ -395599,7 +395883,7 @@
       "symbol": "EEM",
       "date": "2008-01-30",
       "series": "EEM",
-      "value": -0.0132
+      "value": -0.0133
     },
     {
       "symbol": "EEM",
@@ -396163,7 +396447,7 @@
       "symbol": "EEM",
       "date": "2008-06-13",
       "series": "EEM",
-      "value": 0.0108
+      "value": 0.0107
     },
     {
       "symbol": "EEM",
@@ -396709,7 +396993,7 @@
       "symbol": "EEM",
       "date": "2008-10-22",
       "series": "EEM",
-      "value": -0.1112
+      "value": -0.1113
     },
     {
       "symbol": "EEM",
@@ -401935,7 +402219,7 @@
       "symbol": "EEM",
       "date": "2012-04-09",
       "series": "EEM",
-      "value": -0.0149
+      "value": -0.0148
     },
     {
       "symbol": "EEM",
@@ -402517,7 +402801,7 @@
       "symbol": "EEM",
       "date": "2012-08-24",
       "series": "EEM",
-      "value": 0.0003
+      "value": 0.0002
     },
     {
       "symbol": "EEM",
@@ -403465,7 +403749,7 @@
       "symbol": "EEM",
       "date": "2013-04-16",
       "series": "EEM",
-      "value": 0.0204
+      "value": 0.0203
     },
     {
       "symbol": "EEM",
@@ -406459,7 +406743,7 @@
       "symbol": "EEM",
       "date": "2015-04-09",
       "series": "EEM",
-      "value": 0.0098
+      "value": 0.0099
     },
     {
       "symbol": "EEM",
@@ -407923,7 +408207,7 @@
       "symbol": "EEM",
       "date": "2016-03-29",
       "series": "EEM",
-      "value": 0.0136
+      "value": 0.0137
     },
     {
       "symbol": "EEM",
@@ -412531,7 +412815,7 @@
       "symbol": "EEM",
       "date": "2019-04-16",
       "series": "EEM",
-      "value": 0.0075
+      "value": 0.0074
     },
     {
       "symbol": "EEM",
@@ -416677,7 +416961,7 @@
       "symbol": "EEM",
       "date": "2022-01-11",
       "series": "EEM",
-      "value": 0.0228
+      "value": 0.0229
     },
     {
       "symbol": "EEM",
@@ -423998,6 +424282,30 @@
       "date": "2026-11-20",
       "series": "EEM",
       "value": -0.0526
+    },
+    {
+      "symbol": "EEM",
+      "date": "2026-11-23",
+      "series": "EEM",
+      "value": 0.0715
+    },
+    {
+      "symbol": "EEM",
+      "date": "2026-11-24",
+      "series": "EEM",
+      "value": -0.0199
+    },
+    {
+      "symbol": "EEM",
+      "date": "2026-11-25",
+      "series": "EEM",
+      "value": -0.0051
+    },
+    {
+      "symbol": "EEM",
+      "date": "2026-11-27",
+      "series": "EEM",
+      "value": 0.0297
     }
   ]
 }

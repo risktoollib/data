@@ -24,9 +24,11 @@ jobs:
 
     - name: Install additional R packages
       run: |
-        Rscript -e "install.packages(c('tidyquant', 'jsonlite'), repos='https://packagemanager.posit.co/cran/latest')"
+        Rscript -e "install.packages(c('tidyquant', 'quantmod', 'jsonlite'), repos='https://packagemanager.posit.co/cran/latest')"
 
     - name: Run stock data update
+      env:
+        FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       run: |
         Rscript stocks.R
 
@@ -62,10 +64,13 @@ jobs:
           library(dplyr)
           library(readr)
 
+          # EIA's CDN returns 403 to R's default User-Agent ('R (4.x ...)')
+          options(HTTPUserAgent = 'risktoollib-data (GitHub Actions)')
+
           get_eia <- function(url) {
             td <- tempdir()
             tf <- tempfile(tmpdir = td, fileext = '.zip')
-            utils::download.file(url, tf, quiet = TRUE)
+            utils::download.file(url, tf, quiet = TRUE, mode = 'wb')
             fname <- utils::unzip(tf, list = TRUE)\$Name
             utils::unzip(tf, files = fname, exdir = td, overwrite = TRUE)
             layer <- sub('.*/','', sub('\\\\.shp.*','', grep('\\\\.shp', fname, value=TRUE)[1]))

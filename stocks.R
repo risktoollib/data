@@ -9,6 +9,28 @@ library(rvest)
 library(readxl)
 library(arrow)
 library(RTL)
+
+# FRED refuses keyless requests (HTTP 403), and tq_get() hides that: it drops a failed
+# symbol with a warning, or returns NA when every symbol fails. The key is set once for
+# quantmod::getSymbols.FRED, which tq_get(get = "economic.data") calls, and get_fred()
+# stops on any missing symbol so partial data is never written.
+fred_key <- Sys.getenv("FRED_API_KEY")
+if (!nzchar(fred_key)) {
+  stop("FRED_API_KEY is not set. Get a free key at https://fredaccount.stlouisfed.org/apikeys ",
+       "and add it as the FRED_API_KEY repo secret (CI) or to ~/.Renviron (local).")
+}
+quantmod::setDefaults("getSymbols.FRED", api.key = fred_key)
+
+get_fred <- function(symbols, from, to = Sys.Date()) {
+  out <- tidyquant::tq_get(symbols, get = "economic.data", from = from, to = to)
+  got <- if (is.data.frame(out)) unique(out$symbol) else character(0)
+  missing <- setdiff(symbols, got)
+  if (length(missing) > 0) {
+    stop("FRED returned no data for: ", paste(missing, collapse = ", "),
+         ". Check the series id and FRED_API_KEY; see warnings above for the HTTP error.")
+  }
+  out
+}
                  
 # STOCKS
 tick <- c("XLE", "XOM","QQQ","SPY","GLD","TLT","COW","EEM")
@@ -137,7 +159,7 @@ tickers <- c("DGS3MO", "DGS6MO", "DGS1", "DGS2", "DGS5",
              "DGS10", "DGS20", "DGS30")
 
 yields <- tickers %>%
-  tidyquant::tq_get(get = "economic.data", from = "2023-01-01") %>%
+  get_fred(from = "2023-01-01") %>%
   stats::na.omit()
 
 maturity_map <- c("DGS3MO" = 0.25, "DGS6MO" = 0.5, "DGS1" = 1, 
@@ -156,8 +178,7 @@ readr::write_csv(df_yields, "usd_cmt_yc.csv.gz") # Python reader companion (see 
 
 series = c("DGS1MO","DGS3MO","DGS6MO","DGS1","DGS2","DGS3","DGS5","DGS7","DGS10","DGS20","DGS30")
 
-x <- tidyquant::tq_get(series, 
-                             get = "economic.data", from = "2005-01-01") %>%
+x <- get_fred(series, from = "2005-01-01") %>%
   dplyr::group_by(symbol) %>% 
   dplyr::mutate(ret = price - dplyr::lag(price),
                 symbol = dplyr::case_when(
@@ -187,8 +208,7 @@ arrow::write_ipc_file(caterpillar,"caterpillar.feather")
 
 
 # unemployment
-unemployment <- tidyquant::tq_get(x = c("AKURN","CAURN","NJURN"), get = "economic.data",
-                                  from = "2002-01-01", to = Sys.Date()) %>%
+unemployment <- get_fred(c("AKURN","CAURN","NJURN"), from = "2002-01-01") %>%
   dplyr::transmute(date,
                    state = case_when(symbol == "NJURN" ~ "NewJersey",
                                      symbol == "AKURN" ~ "Alaska",
@@ -219,7 +239,7 @@ tradeprocess <- dplyr::bind_rows(
                     to = Sys.Date()) %>%
     dplyr::select(symbol, date, close, adjusted) %>%
     dplyr::mutate(symbol = dplyr::if_else(symbol == "^VIX1Y", "VIX1Y", symbol)),
-  tidyquant::tq_get("DGS1", get = "economic.data", from = "2010-01-01", to = Sys.Date()) %>%
+  get_fred("DGS1", from = "2010-01-01") %>%
     dplyr::transmute(symbol, date, close = price, adjusted = price)
 ) %>%
   tidyr::drop_na(close)
@@ -259,7 +279,7 @@ arrow::write_ipc_file(fastfrugal, "fastfrugal.feather")
 # bonds
 tick <- c("AAA10Y", "BAA10Y")
 bonds <- tick %>%
-  tidyquant::tq_get(get = "economic.data", from = "1986-01-01") %>%
+  get_fred(from = "1986-01-01") %>%
   dplyr::mutate(symbol = dplyr::case_when(symbol == "AAA10Y" ~ "AAA",
                                           symbol == "BAA10Y" ~ "BAA")) %>% 
   dplyr::group_by(symbol) %>% 

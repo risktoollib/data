@@ -10,26 +10,52 @@ library(readxl)
 library(arrow)
 library(RTL)
 
-# FRED refuses keyless requests (HTTP 403), and tq_get() hides that: it drops a failed
-# symbol with a warning, or returns NA when every symbol fails. The key is set once for
-# quantmod::getSymbols.FRED, which tq_get(get = "economic.data") calls, and get_fred()
-# stops on any missing symbol so partial data is never written.
+# FRED data comes from the keyed API (api.stlouisfed.org), not tq_get(get = "economic.data").
+# tq_get calls quantmod::getSymbols.FRED, which scrapes the keyless fredgraph.csv endpoint
+# and ignores any api.key; FRED now blocks that endpoint (403 / reset connection), and
+# tq_get hides the failure by dropping the symbol with a warning. get_fred() returns the
+# same columns as tq_get (symbol, date, price; FRED's "." missing marker becomes NA) and
+# stops on any failed series so partial data is never written.
 fred_key <- Sys.getenv("FRED_API_KEY")
 if (!nzchar(fred_key)) {
   stop("FRED_API_KEY is not set. Get a free key at https://fredaccount.stlouisfed.org/apikeys ",
        "and add it as the FRED_API_KEY repo secret (CI) or to ~/.Renviron (local).")
 }
-quantmod::setDefaults("getSymbols.FRED", api.key = fred_key)
+
+fred_series <- function(symbol, from, to, key, attempts = 3) {
+  url <- paste0("https://api.stlouisfed.org/fred/series/observations?file_type=json",
+                "&series_id=", utils::URLencode(symbol, reserved = TRUE),
+                "&observation_start=", as.Date(from), "&observation_end=", as.Date(to),
+                "&api_key=", key)
+  for (i in seq_len(attempts)) {
+    res <- tryCatch(curl::curl_fetch_memory(url), error = function(e) e)
+    status <- if (inherits(res, "error")) NA_integer_ else res$status_code
+    # Retry network errors and 5xx/429 only; other 4xx (bad id, bad key) will not fix themselves.
+    if (!is.na(status) && !(status >= 500 || status == 429)) break
+    if (i < attempts) Sys.sleep(2^i + stats::runif(1))
+  }
+  # The URL carries the key, so errors name the series and status, never the URL.
+  if (is.na(status)) {
+    stop("FRED request for ", symbol, " failed after ", attempts, " attempts: ",
+         conditionMessage(res))
+  }
+  body <- jsonlite::fromJSON(rawToChar(res$content))
+  if (status != 200) {
+    stop("FRED returned HTTP ", status, " for ", symbol, ": ",
+         if (!is.null(body$error_message)) body$error_message else "no message")
+  }
+  obs <- body$observations
+  if (length(obs) == 0 || nrow(obs) == 0) {
+    stop("FRED returned no observations for ", symbol, " between ", from, " and ", to, ".")
+  }
+  tibble::tibble(symbol = symbol,
+                 date = as.Date(obs$date),
+                 price = suppressWarnings(as.numeric(dplyr::na_if(obs$value, "."))))
+}
 
 get_fred <- function(symbols, from, to = Sys.Date()) {
-  out <- tidyquant::tq_get(symbols, get = "economic.data", from = from, to = to)
-  got <- if (is.data.frame(out)) unique(out$symbol) else character(0)
-  missing <- setdiff(symbols, got)
-  if (length(missing) > 0) {
-    stop("FRED returned no data for: ", paste(missing, collapse = ", "),
-         ". Check the series id and FRED_API_KEY; see warnings above for the HTTP error.")
-  }
-  out
+  purrr::map(symbols, fred_series, from = from, to = to, key = fred_key) %>%
+    dplyr::bind_rows()
 }
                  
 # STOCKS

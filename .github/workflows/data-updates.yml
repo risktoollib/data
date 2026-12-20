@@ -24,7 +24,7 @@ jobs:
 
     - name: Install additional R packages
       run: |
-        Rscript -e "install.packages(c('tidyquant', 'quantmod', 'jsonlite'), repos='https://packagemanager.posit.co/cran/latest')"
+        Rscript -e "install.packages(c('tidyquant', 'jsonlite'), repos='https://packagemanager.posit.co/cran/latest')"
 
     - name: Run stock data update
       env:

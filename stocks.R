@@ -202,8 +202,18 @@ arrow::write_ipc_file(unemployment,"unemployment.feather")
 
 correlation <- tidyquant::tq_get(c("IYR","SPY") ,get = "stock.prices",from = "2015-01-01", to = Sys.Date()) %>%
   dplyr::select(date, series = symbol, value = adjusted) %>%
-  dplyr::mutate(series = stringr::str_replace_all(series,c("IYR" = "RealEstate", "SPY" = "sp400" )))
+  dplyr::mutate(series = stringr::str_replace_all(series,c("IYR" = "RealEstate", "SPY" = "sp500" )))
 arrow::write_ipc_file(correlation,"correlation.feather")
+
+# 452 Trading Process
+
+start_date <- Sys.Date() - years(2)
+tradeprocess <- tidyquant::tq_get(x = c("SPY", "IYJ"),
+                              get = "stock.prices",
+                              from = start_date,
+                              to = Sys.Date()) %>%
+  dplyr::select(symbol, date, close, adjusted) 
+arrow::write_ipc_file(tradeprocess,"tradeprocess.feather")
 
 # bonds
 tick <- c("AAA10Y", "BAA10Y")

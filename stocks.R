@@ -205,15 +205,49 @@ correlation <- tidyquant::tq_get(c("IYR","SPY") ,get = "stock.prices",from = "20
   dplyr::mutate(series = stringr::str_replace_all(series,c("IYR" = "RealEstate", "SPY" = "sp500" )))
 arrow::write_ipc_file(correlation,"correlation.feather")
 
-# 452 Trading Process
+# FIN 452
+# One feather per chapter of ~/fin452. Each chapter reads its file from
+# https://github.com/risktoollib/data/raw/master/<file>.feather and filters the
+# window it needs, so a render never calls Yahoo. A ticker added to a chapter
+# must be added to that chapter's vector here.
 
-start_date <- Sys.Date() - years(2)
+# trading-process.qmd -- the chapter filters to the last two years for the SPY put
 tradeprocess <- tidyquant::tq_get(x = c("SPY", "IYJ"),
                               get = "stock.prices",
-                              from = start_date,
                               to = Sys.Date()) %>%
-  dplyr::select(symbol, date, close, adjusted) 
+  dplyr::select(symbol, date, close, adjusted)
 arrow::write_ipc_file(tradeprocess,"tradeprocess.feather")
+
+# clustering.qmd -- iShares sectors (from 2010), SPDR sectors + SPY and
+# international ETFs (from 2008)
+clustering_tick <- c("IVV", "IYF", "IYM", "IYW", "IYE", "IYJ", "IYK", "IDU", "IYZ", "IYR",
+                     "XLF", "XLK", "XLE", "XLY", "XLP", "XLV", "XLI", "XLU", "XLB", "XLRE",
+                     "SPY",
+                     "EFA", "EEM", "IEFA", "VEA", "VXUS", "VWO")
+clustering <- tidyquant::tq_get(clustering_tick, get = "stock.prices",
+                                from = "2008-01-01", to = Sys.Date()) %>%
+  dplyr::select(symbol, date, adjusted)
+arrow::write_ipc_file(clustering, "clustering.feather")
+
+# quant-trading.qmd -- full OHLC: the chapter adjusts it with quantmod::adjustOHLC()
+quanttrading <- dplyr::bind_rows(
+  tidyquant::tq_get("SPY", get = "stock.prices", from = "2000-01-01", to = Sys.Date()),
+  tidyquant::tq_get("^GSPC", get = "stock.prices", from = "1950-01-01", to = Sys.Date())
+)
+arrow::write_ipc_file(quanttrading, "quanttrading.feather")
+
+# dynamic-port-rebalancing.qmd -- C is rebalance_portfolio()'s default ticker
+rebalancing <- tidyquant::tq_get(c("NVDA", "XOM", "AMZN", "WM", "C"), get = "stock.prices",
+                                 from = "2015-01-01", to = Sys.Date()) %>%
+  dplyr::select(symbol, date, adjusted)
+arrow::write_ipc_file(rebalancing, "rebalancing.feather")
+
+# fast-and-frugal.qmd -- fixed window; BRK.B kept as in the chapter (Yahoo returns
+# nothing under that symbol)
+fastfrugal <- tidyquant::tq_get(c("AAPL", "MSFT", "JNJ", "XOM", "TSLA", "BRK.B", "NVDA",
+                                  "WMT", "PG", "META"),
+                                from = "2019-01-01", to = "2023-12-31")
+arrow::write_ipc_file(fastfrugal, "fastfrugal.feather")
 
 # bonds
 tick <- c("AAA10Y", "BAA10Y")

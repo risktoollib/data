@@ -12,7 +12,7 @@ of educational and training material in Energy, Commodities and Finance.
 
 The main data format for dataframes is `feather` to support both R and
 Python. Files are Feather V2 (the Arrow IPC file format), written with
-`arrow::write_ipc_file()`: read them with `arrow::read_ipc_file()` in R,
+`arrow::write_feather()`: read them with `arrow::read_feather()` in R,
 `pandas.read_feather()` or `polars.read_ipc()` in Python. The legacy
 `feather` R package cannot read them.
 
@@ -22,6 +22,18 @@ Python. Files are Feather V2 (the Arrow IPC file format), written with
   classification.
 - `sp400_prices` - S&P 400 constituents daily prices from 2010-01-01 to
   recent.
+- FIN 452 chapter datasets, one per chapter of the course book, daily
+  from Yahoo via `tidyquant`, refreshed weekly:
+  - `tradeprocess` - SPY and IYJ close and adjusted prices (Trading
+    Process).
+  - `clustering` - iShares and SPDR sector ETFs, SPY and international
+    ETFs, adjusted prices from 2008-01-01 (Clustering).
+  - `quanttrading` - SPY OHLC from 2000-01-01 and S&P 500 index
+    (`^GSPC`) OHLC from 1950-01-01 (Quant Trading).
+  - `rebalancing` - NVDA, XOM, AMZN, WM and C adjusted prices from
+    2015-01-01 (Dynamic Portfolio Rebalancing).
+  - `fastfrugal` - ten large caps, OHLC from 2019-01-01 to 2023-12-31
+    (Fast and Frugal Trees).
 
 ## Energy
 

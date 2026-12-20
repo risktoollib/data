@@ -1,0 +1,266 @@
+install.packages(c("arrow","rvest","readxl","remotes"))
+# arrow::write_ipc_file writes Feather V2 (the Arrow IPC file format), which R arrow,
+# pandas/pyarrow and polars all read. The legacy feather package writes V1, which
+# polars cannot read and pyarrow has deprecated, so it is not used here.
+remotes::install_github("risktoollib/RTL")
+library(tidyverse)
+library(tidyquant)
+library(rvest)
+library(readxl)
+library(arrow)
+library(RTL)
+                 
+# STOCKS
+tick <- c("XLE", "XOM","QQQ","SPY","GLD","TLT","COW","EEM")
+prices <- tick %>%
+  tidyquant::tq_get(get = "stock.prices", from = "2005-01-01") %>%
+  stats::na.omit()
+
+stocks <- list(prices = prices %>%
+                 dplyr::transmute(date, series = symbol, value = close),
+               returns = prices %>%
+                 dplyr::group_by(symbol) %>%
+                 dplyr::transmute(date,
+                                  series = symbol,
+                                  value = log(adjusted) - log(dplyr::lag(adjusted))) %>%
+                 tidyr::drop_na())
+
+jsonlite::write_json(stocks, "stocks.json", pretty = TRUE)
+
+sp400_desc <- tidyquant::tq_index("SP400") #%>% dplyr::filter(!stringr::str_detect(symbol,"BRK.B|BF.B"))
+
+sp400_prices <- tidyquant::tq_get(sort(sp400_desc$symbol),
+                                  #sort(grep(sp400_desc$symbol,pattern = "BRK.B|BF.B|DD", value = TRUE, invert = TRUE)),
+                                  get  = "stock.prices",
+                                  from = "2015-01-01",
+                                  to = Sys.Date()) %>%
+  stats::na.omit() %>%
+  dplyr::group_by(symbol) %>%
+  dplyr::select(symbol, date, close = adjusted) %>%
+  tidyquant::tq_transmute(select = close, mutate_fun = to.monthly, indexAt = "lastof") %>%
+  dplyr::select(date,series = symbol, value = close)
+
+sp400_joined <- sp400_prices %>%
+  dplyr::left_join(sp400_desc %>% dplyr::select(symbol, weight, sector),
+                   by = join_by(series == symbol)) %>%
+  dplyr::mutate(ret = log(value / dplyr::lag(value))) %>%
+  stats::na.omit()
+
+arrow::write_ipc_file(sp400_desc,"sp400_desc.feather")
+arrow::write_ipc_file(sp400_prices,"sp400_prices.feather")
+arrow::write_ipc_file(sp400_joined,"sp400_joined.feather")
+# CSV companion for the Python (pandas) reader: pd.read_feather needs pyarrow,
+# whose Arrow C++ runtime collides with R arrow at render teardown (segfault).
+# pandas reads .csv.gz without pyarrow. See fin450 visualization/regression chapters.
+readr::write_csv(sp400_desc, "sp400_desc.csv.gz")
+readr::write_csv(sp400_prices, "sp400_prices.csv.gz")
+readr::write_csv(sp400_joined, "sp400_joined.csv.gz")
+
+# POWER
+url = "https://www.ercot.com/misapp/GetReports.do?reportTypeId=13060&reportTitle=Historical%20DAM%20Load%20Zone%20and%20Hub%20Prices&showHTMLView=&mimicKey"
+urls <- rvest::read_html(url) %>%
+  rvest::html_elements("body > form > table") %>%
+  rvest::html_elements("a") %>%
+  rvest::html_attr("href") %>%
+  paste0("https://www.ercot.com",.)
+
+for (i in 1:length(urls)) {
+
+  url <- urls[i]
+  destfile <- paste0("ercot.zip")
+  curl::curl_download(url, destfile)
+  utils::unzip(destfile)
+  ff <- list.files(pattern = "rpt",)
+  if (i == 1) {
+    ercot <- lapply(readxl::excel_sheets(ff), read_excel, path = ff) %>% do.call(rbind, .)
+  } else {
+    tmp <- lapply(readxl::excel_sheets(ff), read_excel, path = ff) %>% do.call(rbind, .)
+    ercot <- rbind(ercot, tmp)
+  }
+  file.remove(ff)
+  file.remove(destfile)
+}
+
+ercot <- ercot %>%
+  dplyr::as_tibble(.name_repair = "universal") %>%
+  dplyr::mutate(Delivery.Date = as.Date(Delivery.Date, "%m/%d/%Y"),
+                Date = lubridate::as_datetime(paste(Delivery.Date, lubridate::hm(Hour.Ending)))) %>%
+  dplyr::select(Date, everything())
+arrow::write_ipc_file(ercot,"ercot.feather")
+readr::write_csv(ercot, "ercot.csv.gz")
+
+## Regressions
+reg1 <- dplyr::tibble(x = 1:100, y = x + x^2 + x^5)
+reg2 <- dplyr::tibble(x = seq(from =0,4*pi,,100),
+                      y = 2 * sin(2 * x) + x * 0.75)
+reg3 <- tidyquant::tq_get(x = c("ICLN","XLE"), get = "stock.prices",
+                          from = lubridate::rollback(Sys.Date() - months(120)), to = lubridate::rollback(Sys.Date())) %>%
+  dplyr::transmute(date, series = symbol, value = adjusted) %>%
+  dplyr::group_by(series) %>%
+  dplyr::mutate(value = log(value/dplyr::lag(value))) %>%
+  tidyr::drop_na() %>%
+  dplyr::select(date, series, value) 
+
+  #tidyr::pivot_wider(names_from = series,values_from = value)
+arrow::write_ipc_file(reg1,"reg1.feather")
+arrow::write_ipc_file(reg2,"reg2.feather")
+arrow::write_ipc_file(reg3,"reg3.feather")
+
+## multivariates
+
+fromDate <- "2014-01-01"
+tick <- c("CVX", "SPY")
+
+df.stock <- tick %>%
+  tidyquant::tq_get(get = "stock.prices", from = fromDate) %>%
+  dplyr::select(date, series = symbol, value = adjusted) %>% 
+  tidyr::pivot_wider(names_from = series, values_from = value)
+
+df.oil <- RTL::dfwide %>% 
+  dplyr::select(date, NG01, CL01, HO01, RB01) %>% 
+  dplyr::filter(date >= fromDate)
+
+df_long <- dplyr::inner_join(df.stock, df.oil, by = c("date")) %>%
+  stats::na.omit() %>% 
+  dplyr::mutate(CX = (2/3 * RB01 + 1/3 * HO01) * 42 - CL01) %>%
+  tidyr::pivot_longer(-date, names_to = "symbol", values_to = "value") %>%
+  dplyr::group_by(symbol) %>%
+  dplyr::mutate(value = log(value / dplyr::lag(value))) %>%
+  stats::na.omit()
+
+arrow::write_ipc_file(df_long,"cvx.feather")
+readr::write_csv(df_long, "cvx.csv.gz") # Python reader companion (see sp400_joined note)
+
+## nonlin reg IR
+
+tickers <- c("DGS3MO", "DGS6MO", "DGS1", "DGS2", "DGS5", 
+             "DGS10", "DGS20", "DGS30")
+
+yields <- tickers %>%
+  tidyquant::tq_get(get = "economic.data", from = "2023-01-01") %>%
+  stats::na.omit()
+
+maturity_map <- c("DGS3MO" = 0.25, "DGS6MO" = 0.5, "DGS1" = 1, 
+                  "DGS2" = 2, "DGS5" = 5, "DGS10" = 10, 
+                  "DGS20" = 20, "DGS30" = 30)
+
+df_yields <- yields %>%
+  dplyr::mutate(maturity = maturity_map[symbol]) %>%
+  dplyr::select(date, maturity, yield = price) %>%
+  dplyr::filter(date == max(date))
+
+arrow::write_ipc_file(df_yields,"usd_cmt_yc.feather")
+readr::write_csv(df_yields, "usd_cmt_yc.csv.gz") # Python reader companion (see sp400_joined note)
+
+## CMT
+
+series = c("DGS1MO","DGS3MO","DGS6MO","DGS1","DGS2","DGS3","DGS5","DGS7","DGS10","DGS20","DGS30")
+
+x <- tidyquant::tq_get(series, 
+                             get = "economic.data", from = "2005-01-01") %>%
+  dplyr::group_by(symbol) %>% 
+  dplyr::mutate(ret = price - dplyr::lag(price),
+                symbol = dplyr::case_when(
+                  stringr::str_detect(string = symbol, pattern = "MO") == TRUE ~ paste0("ir",round(readr::parse_number(symbol) / 12, 2)),
+                  TRUE ~ paste0("ir",readr::parse_number(symbol)))) %>% 
+  stats::na.omit()
+
+arrow::write_ipc_file(x,"usd_cmt.feather") 
+
+
+# parsing exercises
+quantmod::getSymbols('MSFT', src = 'yahoo')
+microsoft <- MSFT %>% timetk::tk_tbl(preserve_index = TRUE, rename_index = "date")
+arrow::write_ipc_file(microsoft,"microsoft.feather")
+
+quantmod::getSymbols('AAPL', src = 'yahoo')
+apple <- AAPL %>% timetk::tk_tbl(preserve_index = TRUE, rename_index = "date")
+arrow::write_ipc_file(apple,"apple.feather")
+
+quantmod::getSymbols('CVX', src = 'yahoo')
+chevron <- CVX %>% timetk::tk_tbl(preserve_index = TRUE, rename_index = "date")
+arrow::write_ipc_file(chevron,"chevron.feather")
+
+quantmod::getSymbols('CAT', src = 'yahoo')
+caterpillar <- CAT %>% timetk::tk_tbl(preserve_index = TRUE, rename_index = "date")
+arrow::write_ipc_file(caterpillar,"caterpillar.feather")
+
+
+# unemployment
+unemployment <- tidyquant::tq_get(x = c("AKURN","CAURN","NJURN"), get = "economic.data",
+                                  from = "2002-01-01", to = Sys.Date()) %>%
+  dplyr::transmute(date,
+                   state = case_when(symbol == "NJURN" ~ "NewJersey",
+                                     symbol == "AKURN" ~ "Alaska",
+                                     symbol == "CAURN" ~ "California"),
+                   rate = price/100) %>%
+  dplyr::filter(date != dplyr::last(date)) %>%
+  dplyr::group_by(state)
+arrow::write_ipc_file(unemployment,"unemployment.feather")
+
+# correlation
+
+correlation <- tidyquant::tq_get(c("IYR","SPY") ,get = "stock.prices",from = "2015-01-01", to = Sys.Date()) %>%
+  dplyr::select(date, series = symbol, value = adjusted) %>%
+  dplyr::mutate(series = stringr::str_replace_all(series,c("IYR" = "RealEstate", "SPY" = "sp500" )))
+arrow::write_ipc_file(correlation,"correlation.feather")
+
+# 452 Trading Process
+
+start_date <- Sys.Date() - years(2)
+tradeprocess <- tidyquant::tq_get(x = c("SPY", "IYJ"),
+                              get = "stock.prices",
+                              from = start_date,
+                              to = Sys.Date()) %>%
+  dplyr::select(symbol, date, close, adjusted) 
+arrow::write_ipc_file(tradeprocess,"tradeprocess.feather")
+
+# bonds
+tick <- c("AAA10Y", "BAA10Y")
+bonds <- tick %>%
+  tidyquant::tq_get(get = "economic.data", from = "1986-01-01") %>%
+  dplyr::mutate(symbol = dplyr::case_when(symbol == "AAA10Y" ~ "AAA",
+                                          symbol == "BAA10Y" ~ "BAA")) %>% 
+  dplyr::group_by(symbol) %>% 
+  tidyr::drop_na() %>% 
+  dplyr::mutate(change = price - dplyr::lag(price)) %>% 
+  stats::na.omit() %>% 
+  dplyr::select(-price) %>% 
+  tidyr::pivot_wider(names_from = symbol, values_from = change) 
+arrow::write_ipc_file(bonds,"bonds.feather")
+
+
+# lpg eia data set
+
+#lpg <- RTLedu::lpgMonthly
+
+# lpgMonthly <- RTL::eia2tidy_all(tickers = tibble::tribble(~ticker, ~name,
+#                                                           "PET.MLPEXUS2.M", "Exports",
+#                                                           "PET.MLPFPUS2.M","Production",
+#                                                           "PET.MLPIMUS2.M", "Imports"),
+#                                 key = EIAkey, long = TRUE) %>%
+#   dplyr::filter(date >= "1992-01-01") %>%
+#   dplyr::arrange(date)
+# 
+# lpgQuarterly <- lpgMonthly %>%
+#   tsibble::as_tsibble(key = series, index = date) %>%
+#   tsibble::group_by_key(series) %>%
+#   tsibble::index_by(freq = tsibble::yearquarter(date)) %>%
+#   dplyr::summarise(value = mean(value)) %>%
+#   dplyr::mutate(freq = lubridate::rollback(as.Date(freq) + months(3,abbreviate = TRUE))) %>%
+#   dplyr::rename(date = freq) %>%
+#   dplyr::ungroup() %>%
+#   dplyr::as_tibble()
+
+#arrow::write_ipc_file(lpg,"lpgMonthly.feather")
+
+# swap pricing
+
+# futs <- RTL::getPrices(
+#   feed = "CME_NymexFuturesFinal_EOD",
+#   contracts = c("CL 2026 06","CL 2026 07", "CL 2026 08", "CL 2026 09"),
+#   from = Sys.Date() - months(2),
+#   iuser = zema[[1]],
+#   ipassword = zema[[2]]
+# )
+# arrow::write_ipc_file(futs,"futs.feather")

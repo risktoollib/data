@@ -211,11 +211,18 @@ arrow::write_ipc_file(correlation,"correlation.feather")
 # window it needs, so a render never calls Yahoo. A ticker added to a chapter
 # must be added to that chapter's vector here.
 
-# trading-process.qmd -- the chapter filters to the last two years for the SPY put
-tradeprocess <- tidyquant::tq_get(x = c("SPY", "IYJ"),
-                              get = "stock.prices",
-                              to = Sys.Date()) %>%
-  dplyr::select(symbol, date, close, adjusted)
+# trading-process.qmd -- marks the SPY put from VIX1Y (1-year SPX implied vol) and the
+# 1-year Treasury (FRED DGS1, in percent) over a fixed 2020 window
+tradeprocess <- dplyr::bind_rows(
+  tidyquant::tq_get(x = c("SPY", "IYJ", "^VIX1Y"),
+                    get = "stock.prices",
+                    to = Sys.Date()) %>%
+    dplyr::select(symbol, date, close, adjusted) %>%
+    dplyr::mutate(symbol = dplyr::if_else(symbol == "^VIX1Y", "VIX1Y", symbol)),
+  tidyquant::tq_get("DGS1", get = "economic.data", from = "2010-01-01", to = Sys.Date()) %>%
+    dplyr::transmute(symbol, date, close = price, adjusted = price)
+) %>%
+  tidyr::drop_na(close)
 arrow::write_ipc_file(tradeprocess,"tradeprocess.feather")
 
 # clustering.qmd -- iShares sectors (from 2010), SPDR sectors + SPY and
